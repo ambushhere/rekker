@@ -1,0 +1,293 @@
+/* Rekker — Liquid Glass over a live map.
+   Light by day, dark by night: the theme follows the system appearance, like the map under it. */
+:root {
+  color-scheme: light dark;
+  --font: system-ui, -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  --rounded: ui-rounded, 'SF Pro Rounded', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* light: glass over the day map */
+  --ground: #eceef1;
+  --ink: #10151f; --ink-2: rgba(16, 21, 31, 0.66); --ink-3: rgba(16, 21, 31, 0.42);
+  --glass: rgba(255, 255, 255, 0.56); --glass-strong: rgba(255, 255, 255, 0.74);
+  --glass-filter: blur(22px) saturate(1.8) brightness(1.04);
+  --sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0) 55%);
+  --rim: linear-gradient(150deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.15) 35%, rgba(255, 255, 255, 0) 60%, rgba(255, 255, 255, 0.55));
+  --edge: rgba(16, 21, 31, 0.08);
+  --drop: rgba(20, 28, 48, 0.16); --drop-near: rgba(20, 28, 48, 0.1);
+  --fill: rgba(16, 21, 31, 0.07); --fill-2: rgba(16, 21, 31, 0.12);
+  --hairline: rgba(16, 21, 31, 0.1);
+  --accent: #0a6cff; --on-accent: #fff; --accent-ink: #0656d1;
+  --ok: #0f9a4c; --run: #7a5000; --run-glass: #ffc400; --bad: #d8203a; --late: #d85a06;
+  --on-badge: #fff;
+  /* delay ramp, same as the dots on the map */
+  --d0: #13a454; --d1: #7cb518; --d2: #e6a100; --d3: #f2690d; --d4: #e0263c;
+  --seat: #0b98ad; /* occupancy has its own hue, apart from on-time green */
+
+  /* iOS-style spring: a quick rise and one small settle (about 3% past the mark), not a bounce */
+  --spring: cubic-bezier(0.22, 1.08, 0.36, 1);
+  --spring: linear(0, 0.034 1.8%, 0.25 6.6%, 0.567 13.4%, 0.818 21.2%, 0.95 29.1%, 1.008 37.5%, 1.026 45.4%, 1.02 55%, 1.006 68.5%, 1);
+  --settle: cubic-bezier(0.16, 1, 0.3, 1);
+  --tap: 44px;
+  --safe-t: env(safe-area-inset-top, 0px); --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-l: env(safe-area-inset-left, 0px); --safe-r: env(safe-area-inset-right, 0px);
+  --dock-h: 0px;
+
+  font-family: var(--font);
+  color: var(--ink); background: var(--ground);
+  -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #0d1016;
+    --ink: #f3f6fb; --ink-2: rgba(243, 246, 251, 0.68); --ink-3: rgba(243, 246, 251, 0.45);
+    --glass: rgba(28, 31, 40, 0.5); --glass-strong: rgba(28, 31, 40, 0.68);
+    --glass-filter: blur(22px) saturate(1.7) brightness(0.92);
+    --sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0) 55%);
+    --rim: linear-gradient(150deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.06) 35%, rgba(255, 255, 255, 0) 60%, rgba(255, 255, 255, 0.2));
+    --edge: rgba(255, 255, 255, 0.07);
+    --drop: rgba(0, 0, 0, 0.5); --drop-near: rgba(0, 0, 0, 0.3);
+    --fill: rgba(255, 255, 255, 0.09); --fill-2: rgba(255, 255, 255, 0.15);
+    --hairline: rgba(255, 255, 255, 0.1);
+    --accent: #4b93ff; --on-accent: #06142e; --accent-ink: #7fb2ff;
+    --ok: #3ddc84; --run: #ffd23f; --run-glass: #ffd23f; --bad: #ff5a6e; --late: #ff8a3d;
+    --on-badge: #07110b;
+    --d0: #3ddc84; --d1: #a6e05a; --d2: #ffd23f; --d3: #ff8a3d; --d4: #ff3d5a;
+    --seat: #3fd0e0;
+  }
+}
+
+* { box-sizing: border-box; }
+html, body, #root { margin: 0; height: 100%; overflow: hidden; background: var(--ground); }
+body { overscroll-behavior: none; }
+button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; border: 0; background: none; padding: 0; }
+button:disabled { cursor: default; }
+
+/* the browser's own surfaces carry the palette too */
+::selection { background: color-mix(in oklab, var(--accent) 30%, transparent); }
+input { caret-color: var(--accent); }
+:focus { outline: none; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.app { position: relative; height: 100%; height: 100dvh; }
+.app .map { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* ---------- the material ---------- */
+/* Glass: frosted, saturated backdrop, a top sheen, a specular rim lit from the top left, a soft lifted shadow. */
+.glass, .panel, .ask, .locate {
+  position: relative;
+  background-color: var(--glass); background-image: var(--sheen);
+  -webkit-backdrop-filter: var(--glass-filter); backdrop-filter: var(--glass-filter);
+  box-shadow: inset 0 0 0 0.5px var(--edge), 0 12px 32px -12px var(--drop), 0 2px 8px -3px var(--drop-near);
+}
+.glass::before, .panel::before, .ask::before, .locate::before {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: var(--rim);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+}
+.panel { background-color: var(--glass-strong); }
+
+/* Glass controls answer a press the way the platform does: they swell a little and settle on a spring. */
+.chip, .locate, .send, .x {
+  transition: transform 520ms var(--spring), background-color 200ms ease-out, color 200ms ease-out, opacity 200ms ease-out;
+}
+.chip:not(:disabled):active, .locate:not(:disabled):active { transform: scale(1.06); }
+.send:not(:disabled):active, .x:active { transform: scale(0.9); }
+
+/* ---------- ask capsule ---------- */
+.ask { display: flex; align-items: center; gap: 10px; width: 100%; min-width: 0; border-radius: 999px;
+  padding: 6px 6px 6px 20px; transition: box-shadow 220ms ease-out; }
+.ask:focus-within { box-shadow: inset 0 0 0 0.5px var(--edge), 0 0 0 3px color-mix(in oklab, var(--accent) 28%, transparent),
+  0 12px 32px -12px var(--drop), 0 2px 8px -3px var(--drop-near); }
+.ask input:focus-visible { outline: none; } /* the capsule's ring carries focus */
+.ask input { flex: 1; min-width: 0; background: transparent; border: 0; outline: 0; color: var(--ink);
+  font: 500 17px/1.2 var(--font); letter-spacing: -0.01em; padding: 10px 0; text-overflow: ellipsis; }
+.ask input::placeholder { color: var(--ink-2); font-weight: 400; }
+.send { flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--accent); color: var(--on-accent);
+  display: grid; place-items: center;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 4px 12px -4px color-mix(in oklab, var(--accent) 70%, transparent); }
+.send:disabled { background: var(--fill-2); color: var(--ink-3); box-shadow: none; }
+.spin { width: 18px; height: 18px; border: 2.5px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---------- status capsule and chips ---------- */
+.status-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; }
+.status { display: inline-flex; align-items: center; gap: 16px; height: 42px; padding: 0 16px 0 14px; border-radius: 999px;
+  font-size: 14px; white-space: nowrap; }
+.brand { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 16px; letter-spacing: -0.02em; }
+.live-dot { position: relative; width: 8px; height: 8px; border-radius: 50%; background: var(--ok); flex: none; }
+.live-dot::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: var(--ok);
+  animation: ping 2.4s var(--settle) infinite; }
+.live-dot.off { background: var(--run-glass); }
+.live-dot.off::after { display: none; }
+@keyframes ping { from { transform: scale(1); opacity: 0.6; } 70%, to { transform: scale(2.8); opacity: 0; } }
+.stat { display: inline-flex; align-items: baseline; gap: 5px; color: var(--ink-2); }
+.stat i { align-self: center; width: 8px; height: 8px; border-radius: 50%; flex: none; margin-right: 1px; }
+.stat b { color: var(--ink); font: 650 15px var(--rounded); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+.t-moving i { background: var(--accent); } .t-late i { background: var(--d4); } .t-empty i { background: var(--seat); }
+.stat .short { display: none; }
+.live { font-size: 12px; font-weight: 600; color: var(--ok); }
+.stale { font-size: 13px; font-weight: 600; color: var(--run); }
+
+.chip { display: inline-flex; align-items: center; gap: 7px; height: 42px; padding: 0 16px; border-radius: 999px;
+  font-size: 14px; font-weight: 550; white-space: nowrap; color: var(--ink); }
+.chip svg { flex: none; color: var(--ink-2); }
+.chip.on { background-color: color-mix(in oklab, var(--accent) 16%, var(--glass-strong)); color: var(--accent-ink); }
+.chip.on svg { color: currentColor; }
+
+/* ---------- cards ---------- */
+.panel { border-radius: 26px; padding: 18px 20px; }
+.answer { font-size: 17px; line-height: 1.45; letter-spacing: -0.005em; text-wrap: pretty; }
+
+/* cards rise out of the ask bar: a short lift, a scale and a defocus that clears on a spring */
+.sheet > *, .right > *, .is-wide .answer { animation: emerge 620ms var(--spring) both; transform-origin: 50% 100%; }
+@keyframes emerge { from { opacity: 0; transform: translateY(18px) scale(0.94); filter: blur(6px); } 40% { opacity: 1; } to { filter: blur(0); } }
+
+.card .x { position: absolute; top: 14px; right: 14px; width: 30px; height: 30px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--fill); color: var(--ink-2); z-index: 1; }
+.card .x::after { content: ''; position: absolute; inset: -7px; } /* 44px of reach around a 30px mark */
+.card .x:hover { background: var(--fill-2); color: var(--ink); }
+.line-row { display: flex; align-items: center; gap: 10px; margin: 2px 0 10px; padding-right: 40px; min-width: 0; }
+.badge { flex: none; min-width: 34px; text-align: center; background: var(--ok); color: var(--on-badge); border-radius: 9px;
+  padding: 3px 9px; font: 700 16px/1.25 var(--rounded); font-variant-numeric: tabular-nums; }
+.badge.late { background: var(--late); }
+.dest { font-weight: 600; font-size: 17px; letter-spacing: -0.01em; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.big { font: 700 21px/1.2 var(--rounded); letter-spacing: -0.02em; margin-bottom: 8px; }
+.big.is-ok { color: var(--ok); } .big.is-late { color: var(--late); }
+.muted { color: var(--ink-2); font-size: 14px; line-height: 1.45; }
+.small { font-size: 12.5px; margin-top: 8px; }
+
+/* ---------- the verdict: the glass itself takes the verdict colour ---------- */
+.catch { --tint: var(--accent); background-color: color-mix(in oklab, var(--tint) 16%, var(--glass-strong)); }
+.catch.v-ok { --tint: var(--ok); }
+.catch.v-run { --tint: var(--run-glass); animation: emerge 620ms var(--spring) both, breathe 1.1s ease-in-out 620ms infinite; }
+.catch.v-missed { --tint: var(--bad); }
+@keyframes breathe { 50% { background-color: color-mix(in oklab, var(--tint) 34%, var(--glass-strong)); } }
+.catch .verdict { font: 800 46px/1 var(--rounded); letter-spacing: -0.04em; margin: 4px 0 6px; padding-right: 40px; color: var(--accent-ink); text-wrap: balance; }
+.catch.v-ok .verdict { color: var(--ok); } .catch.v-run .verdict { color: var(--run); } .catch.v-missed .verdict { color: var(--bad); }
+.catch .route { color: var(--ink-2); font-size: 15px; font-weight: 500; margin-bottom: 14px; }
+.catch .badge { background: var(--accent); color: var(--on-accent); }
+.countdown { display: grid; grid-template-columns: repeat(3, 1fr); margin: 4px 0 2px; }
+.countdown div { min-width: 0; padding: 2px 12px; }
+.countdown div:first-child { padding-left: 0; }
+.countdown div + div { border-left: 1px solid var(--hairline); }
+.countdown b { display: block; font: 700 28px/1.1 var(--rounded); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.countdown span { display: block; margin-top: 3px; font-size: 12.5px; color: var(--ink-2); line-height: 1.3; }
+.next { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--hairline); font-size: 14px; line-height: 1.45; }
+.run-alt { color: var(--run); font-weight: 600; }
+
+/* ---------- map furniture ---------- */
+.maplibregl-ctrl-attrib.maplibregl-compact { background-color: var(--glass) !important; color: var(--ink-2);
+  -webkit-backdrop-filter: var(--glass-filter); backdrop-filter: var(--glass-filter);
+  box-shadow: inset 0 0 0 0.5px var(--edge), 0 4px 14px -6px var(--drop); }
+.maplibregl-ctrl-attrib, .maplibregl-ctrl-attrib *, .maplibregl-ctrl-attrib a { color: var(--ink-2) !important; font-weight: 400 !important; }
+@media (prefers-color-scheme: dark) { .maplibregl-ctrl-attrib-button { filter: invert(1); } }
+
+.me-marker { position: relative; width: 20px; height: 20px; }
+.me-dot { position: absolute; inset: 0; border-radius: 50%; background: var(--accent); border: 3px solid #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35); }
+.me-pulse { position: absolute; inset: -16px; border-radius: 50%; background: color-mix(in oklab, var(--accent) 30%, transparent);
+  animation: me-pulse 2.2s var(--settle) infinite; }
+.me-label { position: absolute; top: 25px; left: 50%; transform: translateX(-50%); font-size: 12px; font-weight: 700; color: var(--ink);
+  padding: 2px 8px; border-radius: 999px; background: var(--glass-strong); -webkit-backdrop-filter: var(--glass-filter); backdrop-filter: var(--glass-filter);
+  box-shadow: inset 0 0 0 0.5px var(--edge), 0 2px 6px -2px var(--drop); white-space: nowrap; }
+@keyframes me-pulse { from { transform: scale(0.35); opacity: 1; } to { transform: scale(1.3); opacity: 0; } }
+
+.legend { position: absolute; left: 16px; bottom: 12px; z-index: 1; display: flex; align-items: center; gap: 14px;
+  height: 34px; padding: 0 14px; border-radius: 999px; font-size: 12.5px; color: var(--ink-2); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 8px; height: 8px; border-radius: 50%; }
+.legend .d0 { background: var(--d0); } .legend .d2 { background: var(--d2); } .legend .d3 { background: var(--d3); } .legend .d4 { background: var(--d4); }
+
+/* ---------- wide: laptop and projector ---------- */
+.is-wide .top { position: absolute; top: 18px; left: 16px; right: 16px; display: flex; flex-direction: column; gap: 12px; pointer-events: none; z-index: 2; }
+.is-wide .top > * { pointer-events: auto; }
+.is-wide .status-row { pointer-events: none; }
+.is-wide .status-row > * { pointer-events: auto; }
+.is-wide .ask { max-width: 720px; margin: 0 auto; padding: 7px 7px 7px 24px; }
+.is-wide .ask input { font-size: 18px; }
+.is-wide .send { width: 44px; height: 44px; }
+.is-wide .answer { position: absolute; left: 16px; bottom: 60px; z-index: 2;
+  max-width: min(460px, calc(100vw - 380px - 64px)); }
+.is-wide .right { position: absolute; right: 16px; bottom: 44px; display: flex; flex-direction: column; gap: 12px;
+  width: 380px; max-width: calc(100% - 32px); max-height: calc(100% - 190px); overflow-y: auto; z-index: 2;
+  padding: 16px; margin: -16px; scrollbar-width: none; } /* the padding keeps the cards' shadows from being clipped */
+.is-wide .right::-webkit-scrollbar { display: none; }
+
+/* ---------- dock: phones, portrait tablets, landscape phones ---------- */
+.is-dock .top { position: absolute; top: 0; left: 0; right: 0; z-index: 2;
+  padding: calc(var(--safe-t) + 8px) calc(var(--safe-r) + 12px) 8px calc(var(--safe-l) + 12px); pointer-events: none; }
+/* the system status bar gets the same soft edge iOS draws under it, only where there is one */
+.is-dock .top::before { content: ''; position: absolute; inset: 0 0 auto 0; height: calc(var(--safe-t) * 1.5);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  -webkit-mask-image: linear-gradient(#000 50%, transparent); mask-image: linear-gradient(#000 50%, transparent); }
+.is-dock .status-row { position: relative; flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none;
+  margin: -12px calc(-1 * (var(--safe-r) + 12px)) -20px calc(-1 * (var(--safe-l) + 12px));
+  padding: 12px calc(var(--safe-r) + 12px) 20px calc(var(--safe-l) + 12px); pointer-events: auto; }
+.is-dock .status-row::-webkit-scrollbar { display: none; }
+.is-dock .status { gap: 11px; flex: none; padding: 0 14px 0 13px; font-size: 13px; }
+.is-dock .brand { font-size: 15px; gap: 7px; }
+.is-dock .stat .long { display: none; }
+.is-dock .stat .short { display: inline; }
+.is-dock .live { display: none; } /* the pulsing dot by the name says it on a phone */
+.is-dock .chip { flex: none; }
+
+.dock { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; display: flex; flex-direction: column; gap: 10px;
+  padding: 0 calc(var(--safe-r) + 12px) calc(max(var(--safe-b), 12px) + 4px) calc(var(--safe-l) + 12px);
+  pointer-events: none; }
+.dock > * { pointer-events: auto; }
+.dock .sheet, .dock .bar { width: 100%; max-width: 560px; margin: 0 auto; }
+.sheet { display: flex; flex-direction: column; gap: 10px; max-height: 56dvh; overflow-y: auto; overscroll-behavior: contain;
+  scrollbar-width: none; border-radius: 26px;
+  /* room for the cards' shadows and the spring overshoot inside the scroller */
+  padding: 14px 12px 18px; margin: -14px -12px -18px;
+  /* a soft bottom edge so a long sheet reads as scrollable, not cut off */
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 18px), transparent); mask-image: linear-gradient(#000 calc(100% - 18px), transparent); }
+.sheet::-webkit-scrollbar { display: none; }
+.sheet .answer { font-size: 16px; }
+.bar { display: flex; gap: 10px; align-items: stretch; }
+.bar .ask { height: 54px; }
+.bar .ask input { font-size: 16px; } /* 16px keeps iOS from zooming the page on focus */
+.locate { flex: none; width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; color: var(--ink); }
+.locate.on { color: var(--accent); }
+.locate .spin { color: var(--ink-2); }
+
+.is-dock .catch .verdict { font-size: clamp(36px, 11vw, 46px); }
+.is-dock .panel { padding: 16px 18px; border-radius: 24px; }
+.is-dock .card .x { top: 12px; right: 12px; }
+
+/* keep the map's attribution readable above the dock */
+.is-dock .maplibregl-ctrl-bottom-right, .is-dock .maplibregl-ctrl-bottom-left { bottom: var(--dock-h); }
+
+/* landscape phone: the dock becomes a left column so the map keeps its width */
+@media (max-height: 500px) and (min-width: 600px) {
+  .dock { right: auto; top: 0; width: min(420px, 52vw); justify-content: flex-end;
+    padding-top: calc(var(--safe-t) + 64px); }
+  .dock .sheet { max-height: none; flex: 0 1 auto; min-height: 0; }
+  .is-dock .maplibregl-ctrl-bottom-right, .is-dock .maplibregl-ctrl-bottom-left { bottom: 0; }
+  /* a short screen: tighten the verdict card so the whole answer fits above the bar */
+  .is-dock .panel { padding: 12px 16px; }
+  .is-dock .catch .verdict { font-size: 32px; margin-bottom: 2px; }
+  .catch .route { margin-bottom: 8px; }
+  .catch .line-row { margin-bottom: 6px; }
+  .countdown b { font-size: 22px; }
+  .catch .muted.small { display: none; } /* realtime meta yields to the 'Or run' line on a short screen */
+  .next { margin-top: 8px; padding-top: 8px; }
+}
+
+/* ---------- accessibility settings the platform exposes ---------- */
+@media (prefers-reduced-transparency: reduce) {
+  :root { --glass: var(--ground); --glass-strong: var(--ground); --glass-filter: none; }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root { --glass: color-mix(in oklab, var(--ground) 92%, transparent); --glass-strong: var(--ground); }
+}
+@media (prefers-contrast: more) {
+  :root { --glass: var(--ground); --glass-strong: var(--ground); --edge: var(--ink-3); --ink-2: var(--ink); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}

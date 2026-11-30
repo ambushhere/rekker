@@ -1,0 +1,629 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-30T23:49:59+00:00",
+  "title": "Design System: Rekker",
+  "extensions": {
+    "colorMeta": {
+      "accent": {
+        "role": "primary",
+        "displayName": "Platform Blue",
+        "canonical": "#0a6cff",
+        "tonalRamp": [
+          "oklch(15% 0.047 260)",
+          "oklch(26% 0.100 260)",
+          "oklch(38% 0.153 260)",
+          "oklch(49% 0.207 260)",
+          "oklch(61% 0.207 260)",
+          "oklch(72% 0.153 260)",
+          "oklch(84% 0.100 260)",
+          "oklch(95% 0.047 260)"
+        ]
+      },
+      "accent-dark": {
+        "role": "primary",
+        "displayName": "Platform Blue (night)",
+        "canonical": "#4b93ff",
+        "tonalRamp": [
+          "oklch(15% 0.035 258)",
+          "oklch(26% 0.075 258)",
+          "oklch(38% 0.116 258)",
+          "oklch(49% 0.156 258)",
+          "oklch(61% 0.156 258)",
+          "oklch(72% 0.116 258)",
+          "oklch(84% 0.075 258)",
+          "oklch(95% 0.035 258)"
+        ]
+      },
+      "accent-ink": {
+        "role": "primary",
+        "displayName": "Accent Ink",
+        "canonical": "#0656d1",
+        "tonalRamp": [
+          "oklch(15% 0.040 261)",
+          "oklch(26% 0.087 261)",
+          "oklch(38% 0.133 261)",
+          "oklch(49% 0.179 261)",
+          "oklch(61% 0.179 261)",
+          "oklch(72% 0.133 261)",
+          "oklch(84% 0.087 261)",
+          "oklch(95% 0.040 261)"
+        ]
+      },
+      "verdict-ok": {
+        "role": "secondary",
+        "displayName": "Verdict Green",
+        "canonical": "#0f9a4c",
+        "tonalRamp": [
+          "oklch(15% 0.032 151)",
+          "oklch(26% 0.068 151)",
+          "oklch(38% 0.104 151)",
+          "oklch(49% 0.140 151)",
+          "oklch(61% 0.140 151)",
+          "oklch(72% 0.104 151)",
+          "oklch(84% 0.068 151)",
+          "oklch(95% 0.032 151)"
+        ]
+      },
+      "verdict-ok-dark": {
+        "role": "secondary",
+        "displayName": "Verdict Green (night)",
+        "canonical": "#3ddc84",
+        "tonalRamp": [
+          "oklch(15% 0.036 154)",
+          "oklch(26% 0.077 154)",
+          "oklch(38% 0.118 154)",
+          "oklch(49% 0.160 154)",
+          "oklch(61% 0.160 154)",
+          "oklch(72% 0.118 154)",
+          "oklch(84% 0.077 154)",
+          "oklch(95% 0.036 154)"
+        ]
+      },
+      "verdict-run-glass": {
+        "role": "secondary",
+        "displayName": "Hurry Amber",
+        "canonical": "#ffc400",
+        "tonalRamp": [
+          "oklch(15% 0.035 87)",
+          "oklch(26% 0.075 87)",
+          "oklch(38% 0.114 87)",
+          "oklch(49% 0.154 87)",
+          "oklch(61% 0.154 87)",
+          "oklch(72% 0.114 87)",
+          "oklch(84% 0.075 87)",
+          "oklch(95% 0.035 87)"
+        ]
+      },
+      "verdict-run-text": {
+        "role": "secondary",
+        "displayName": "Hurry Amber Ink",
+        "canonical": "#7a5000",
+        "tonalRamp": [
+          "oklch(15% 0.020 74)",
+          "oklch(26% 0.042 74)",
+          "oklch(38% 0.065 74)",
+          "oklch(49% 0.087 74)",
+          "oklch(61% 0.087 74)",
+          "oklch(72% 0.065 74)",
+          "oklch(84% 0.042 74)",
+          "oklch(95% 0.020 74)"
+        ]
+      },
+      "verdict-run-dark": {
+        "role": "secondary",
+        "displayName": "Hurry Amber (night)",
+        "canonical": "#ffd23f",
+        "tonalRamp": [
+          "oklch(15% 0.032 91)",
+          "oklch(26% 0.069 91)",
+          "oklch(38% 0.106 91)",
+          "oklch(49% 0.143 91)",
+          "oklch(61% 0.143 91)",
+          "oklch(72% 0.106 91)",
+          "oklch(84% 0.069 91)",
+          "oklch(95% 0.032 91)"
+        ]
+      },
+      "verdict-missed": {
+        "role": "secondary",
+        "displayName": "Too-Late Red",
+        "canonical": "#d8203a",
+        "tonalRamp": [
+          "oklch(15% 0.043 21)",
+          "oklch(26% 0.091 21)",
+          "oklch(38% 0.140 21)",
+          "oklch(49% 0.189 21)",
+          "oklch(61% 0.189 21)",
+          "oklch(72% 0.140 21)",
+          "oklch(84% 0.091 21)",
+          "oklch(95% 0.043 21)"
+        ]
+      },
+      "verdict-missed-dark": {
+        "role": "secondary",
+        "displayName": "Too-Late Red (night)",
+        "canonical": "#ff5a6e",
+        "tonalRamp": [
+          "oklch(15% 0.040 17)",
+          "oklch(26% 0.086 17)",
+          "oklch(38% 0.131 17)",
+          "oklch(49% 0.177 17)",
+          "oklch(61% 0.177 17)",
+          "oklch(72% 0.131 17)",
+          "oklch(84% 0.086 17)",
+          "oklch(95% 0.040 17)"
+        ]
+      },
+      "late": {
+        "role": "secondary",
+        "displayName": "Late Orange",
+        "canonical": "#d85a06",
+        "tonalRamp": [
+          "oklch(15% 0.035 45)",
+          "oklch(26% 0.075 45)",
+          "oklch(38% 0.116 45)",
+          "oklch(49% 0.156 45)",
+          "oklch(61% 0.156 45)",
+          "oklch(72% 0.116 45)",
+          "oklch(84% 0.075 45)",
+          "oklch(95% 0.035 45)"
+        ]
+      },
+      "late-dark": {
+        "role": "secondary",
+        "displayName": "Late Orange (night)",
+        "canonical": "#ff8a3d",
+        "tonalRamp": [
+          "oklch(15% 0.033 51)",
+          "oklch(26% 0.071 51)",
+          "oklch(38% 0.110 51)",
+          "oklch(49% 0.148 51)",
+          "oklch(61% 0.148 51)",
+          "oklch(72% 0.110 51)",
+          "oklch(84% 0.071 51)",
+          "oklch(95% 0.033 51)"
+        ]
+      },
+      "seat": {
+        "role": "tertiary",
+        "displayName": "Seat Teal",
+        "canonical": "#0b98ad",
+        "tonalRamp": [
+          "oklch(15% 0.021 212)",
+          "oklch(26% 0.046 212)",
+          "oklch(38% 0.070 212)",
+          "oklch(49% 0.095 212)",
+          "oklch(61% 0.095 212)",
+          "oklch(72% 0.070 212)",
+          "oklch(84% 0.046 212)",
+          "oklch(95% 0.021 212)"
+        ]
+      },
+      "seat-dark": {
+        "role": "tertiary",
+        "displayName": "Seat Teal (night)",
+        "canonical": "#3fd0e0",
+        "tonalRamp": [
+          "oklch(15% 0.024 206)",
+          "oklch(26% 0.052 206)",
+          "oklch(38% 0.079 206)",
+          "oklch(49% 0.107 206)",
+          "oklch(61% 0.107 206)",
+          "oklch(72% 0.079 206)",
+          "oklch(84% 0.052 206)",
+          "oklch(95% 0.024 206)"
+        ]
+      },
+      "delay-0": {
+        "role": "tertiary",
+        "displayName": "Delay: on time",
+        "canonical": "#13a454",
+        "tonalRamp": [
+          "oklch(15% 0.033 152)",
+          "oklch(26% 0.070 152)",
+          "oklch(38% 0.107 152)",
+          "oklch(49% 0.144 152)",
+          "oklch(61% 0.144 152)",
+          "oklch(72% 0.107 152)",
+          "oklch(84% 0.070 152)",
+          "oklch(95% 0.033 152)"
+        ]
+      },
+      "delay-1": {
+        "role": "tertiary",
+        "displayName": "Delay: 1+ min",
+        "canonical": "#7cb518",
+        "tonalRamp": [
+          "oklch(15% 0.036 129)",
+          "oklch(26% 0.078 129)",
+          "oklch(38% 0.119 129)",
+          "oklch(49% 0.161 129)",
+          "oklch(61% 0.161 129)",
+          "oklch(72% 0.119 129)",
+          "oklch(84% 0.078 129)",
+          "oklch(95% 0.036 129)"
+        ]
+      },
+      "delay-2": {
+        "role": "tertiary",
+        "displayName": "Delay: 4+ min",
+        "canonical": "#e6a100",
+        "tonalRamp": [
+          "oklch(15% 0.032 78)",
+          "oklch(26% 0.068 78)",
+          "oklch(38% 0.104 78)",
+          "oklch(49% 0.140 78)",
+          "oklch(61% 0.140 78)",
+          "oklch(72% 0.104 78)",
+          "oklch(84% 0.068 78)",
+          "oklch(95% 0.032 78)"
+        ]
+      },
+      "delay-3": {
+        "role": "tertiary",
+        "displayName": "Delay: 10+ min",
+        "canonical": "#f2690d",
+        "tonalRamp": [
+          "oklch(15% 0.038 46)",
+          "oklch(26% 0.081 46)",
+          "oklch(38% 0.124 46)",
+          "oklch(49% 0.167 46)",
+          "oklch(61% 0.167 46)",
+          "oklch(72% 0.124 46)",
+          "oklch(84% 0.081 46)",
+          "oklch(95% 0.038 46)"
+        ]
+      },
+      "delay-4": {
+        "role": "tertiary",
+        "displayName": "Delay: 20+ min",
+        "canonical": "#e0263c",
+        "tonalRamp": [
+          "oklch(15% 0.043 22)",
+          "oklch(26% 0.093 22)",
+          "oklch(38% 0.142 22)",
+          "oklch(49% 0.192 22)",
+          "oklch(61% 0.192 22)",
+          "oklch(72% 0.142 22)",
+          "oklch(84% 0.093 22)",
+          "oklch(95% 0.043 22)"
+        ]
+      },
+      "ground": {
+        "role": "neutral",
+        "displayName": "Day Ground",
+        "canonical": "#eceef1",
+        "tonalRamp": [
+          "oklch(15% 0.001 258)",
+          "oklch(26% 0.002 258)",
+          "oklch(38% 0.003 258)",
+          "oklch(49% 0.004 258)",
+          "oklch(61% 0.004 258)",
+          "oklch(72% 0.003 258)",
+          "oklch(84% 0.002 258)",
+          "oklch(95% 0.001 258)"
+        ]
+      },
+      "ground-dark": {
+        "role": "neutral",
+        "displayName": "Night Ground",
+        "canonical": "#0d1016",
+        "tonalRamp": [
+          "oklch(15% 0.003 264)",
+          "oklch(26% 0.006 264)",
+          "oklch(38% 0.009 264)",
+          "oklch(49% 0.012 264)",
+          "oklch(61% 0.012 264)",
+          "oklch(72% 0.009 264)",
+          "oklch(84% 0.006 264)",
+          "oklch(95% 0.003 264)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#10151f",
+        "tonalRamp": [
+          "oklch(15% 0.004 264)",
+          "oklch(26% 0.009 264)",
+          "oklch(38% 0.014 264)",
+          "oklch(49% 0.019 264)",
+          "oklch(61% 0.019 264)",
+          "oklch(72% 0.014 264)",
+          "oklch(84% 0.009 264)",
+          "oklch(95% 0.004 264)"
+        ]
+      },
+      "ink-dark": {
+        "role": "neutral",
+        "displayName": "Night Ink",
+        "canonical": "#f3f6fb",
+        "tonalRamp": [
+          "oklch(15% 0.001 261)",
+          "oklch(26% 0.003 261)",
+          "oklch(38% 0.005 261)",
+          "oklch(49% 0.007 261)",
+          "oklch(61% 0.007 261)",
+          "oklch(72% 0.005 261)",
+          "oklch(84% 0.003 261)",
+          "oklch(95% 0.001 261)"
+        ]
+      },
+      "glass": {
+        "role": "neutral",
+        "displayName": "Day Glass",
+        "canonical": "rgba(255, 255, 255, 0.56)"
+      },
+      "glass-strong": {
+        "role": "neutral",
+        "displayName": "Day Strong Glass",
+        "canonical": "rgba(255, 255, 255, 0.74)"
+      },
+      "glass-dark": {
+        "role": "neutral",
+        "displayName": "Night Glass",
+        "canonical": "rgba(28, 31, 40, 0.5)"
+      },
+      "glass-strong-dark": {
+        "role": "neutral",
+        "displayName": "Night Strong Glass",
+        "canonical": "rgba(28, 31, 40, 0.68)"
+      }
+    },
+    "typographyMeta": {
+      "verdict": {
+        "displayName": "Verdict",
+        "purpose": "The verdict line on the catch card only; 46px wide, clamp(36px, 11vw, 46px) in the dock, 32px on landscape phones."
+      },
+      "numeral": {
+        "displayName": "Numeral",
+        "purpose": "Countdown figures, rounded tabular."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Vehicle card delay line."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Destination beside a line badge; ask input weight 500."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Assistant answers; 16px in the dock."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Chips, status, card notes."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Countdown labels, legend, provenance lines."
+      }
+    },
+    "shadows": [
+      {
+        "name": "glass-lift",
+        "value": "inset 0 0 0 0.5px var(--edge), 0 12px 32px -12px var(--drop), 0 2px 8px -3px var(--drop-near)",
+        "purpose": "Every glass capsule, card and button."
+      },
+      {
+        "name": "accent-glow",
+        "value": "inset 0 1px 0 rgba(255,255,255,0.35), 0 4px 12px -4px color-mix(in oklab, var(--accent) 70%, transparent)",
+        "purpose": "Active send button."
+      },
+      {
+        "name": "focus-halo",
+        "value": "0 0 0 3px color-mix(in oklab, var(--accent) 28%, transparent)",
+        "purpose": "Added to glass-lift on the ask capsule while focused."
+      },
+      {
+        "name": "map-pin",
+        "value": "0 2px 8px rgba(0,0,0,0.35)",
+        "purpose": "User location dot."
+      }
+    ],
+    "glass": {
+      "filter-light": "blur(22px) saturate(1.8) brightness(1.04)",
+      "filter-dark": "blur(22px) saturate(1.7) brightness(0.92)",
+      "sheen-light": "linear-gradient(180deg, rgba(255,255,255,0.42), rgba(255,255,255,0) 55%)",
+      "sheen-dark": "linear-gradient(180deg, rgba(255,255,255,0.07), rgba(255,255,255,0) 55%)",
+      "rim-light": "linear-gradient(150deg, rgba(255,255,255,0.95), rgba(255,255,255,0.15) 35%, rgba(255,255,255,0) 60%, rgba(255,255,255,0.55))",
+      "rim-dark": "linear-gradient(150deg, rgba(255,255,255,0.42), rgba(255,255,255,0.06) 35%, rgba(255,255,255,0) 60%, rgba(255,255,255,0.2))",
+      "tint": "color-mix(in oklab, <state colour> 16%, var(--glass-strong)); 34% at the peak of the Run! breathe"
+    },
+    "motion": [
+      {
+        "name": "spring",
+        "value": "linear(0, 0.034 1.8%, 0.25 6.6%, 0.567 13.4%, 0.818 21.2%, 0.95 29.1%, 1.008 37.5%, 1.026 45.4%, 1.02 55%, 1.006 68.5%, 1)",
+        "purpose": "Press feedback and card entrance: quick rise, about 3% overshoot, one settle."
+      },
+      {
+        "name": "settle",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Live-dot ping and location pulse."
+      },
+      {
+        "name": "press",
+        "value": "transform 520ms var(--spring); scale 1.06 for glass controls, 0.9 for send and close",
+        "purpose": "Tap response."
+      },
+      {
+        "name": "emerge",
+        "value": "620ms var(--spring): translateY(18px) scale(0.94) blur(6px) to rest",
+        "purpose": "Cards rising from the ask bar."
+      },
+      {
+        "name": "breathe",
+        "value": "1.1s ease-in-out infinite, tint 16% to 34%",
+        "purpose": "Run! verdict card only."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "dock",
+        "value": "phones and portrait tablets (JS-chosen layout class)"
+      },
+      {
+        "name": "landscape-phone",
+        "value": "(max-height: 500px) and (min-width: 600px)"
+      },
+      {
+        "name": "wide",
+        "value": "laptop and projector (JS-chosen layout class)"
+      }
+    ],
+    "map": {
+      "basemap-light": "OpenFreeMap Positron (Liberty fallback)",
+      "basemap-dark": "OpenFreeMap Dark (Liberty fallback)",
+      "light": {
+        "bg": "#eceef1",
+        "halo": "#ffffff",
+        "label": "#1b2230",
+        "stroke": "#ffffff",
+        "route": "#0a6cff",
+        "walk": "#1b2230",
+        "selected": "#0a6cff"
+      },
+      "dark": {
+        "bg": "#0d1016",
+        "halo": "#0d1016",
+        "label": "#e6ebf4",
+        "stroke": "#0d1016",
+        "route": "#4b93ff",
+        "walk": "#ffffff",
+        "selected": "#ffffff"
+      },
+      "delaySteps": "0 / 60 / 240 / 600 / 1200 seconds"
+    }
+  },
+  "components": [
+    {
+      "name": "Ask Capsule",
+      "kind": "input",
+      "refersTo": "ask-capsule",
+      "description": "The one question box: a glass pill with a blue send circle; focus rings the whole capsule.",
+      "html": "<form class=\"ds-glass ds-ask\"><input placeholder=\"Can I make my bus?\"><button class=\"ds-send\" type=\"button\" aria-label=\"Send\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 19V5\"/><path d=\"M5 12l7-7 7 7\"/></svg></button></form>",
+      "css": ".ds-glass{position:relative;background-color:var(--glass,rgba(255,255,255,.56));background-image:var(--sheen,linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,255,255,0) 55%));-webkit-backdrop-filter:blur(22px) saturate(1.8) brightness(1.04);backdrop-filter:blur(22px) saturate(1.8) brightness(1.04);box-shadow:inset 0 0 0 .5px var(--edge,rgba(16,21,31,.08)),0 12px 32px -12px var(--drop,rgba(20,28,48,.16)),0 2px 8px -3px var(--drop-near,rgba(20,28,48,.1));font-family:system-ui,-apple-system,'SF Pro Text','Segoe UI',Roboto,sans-serif;color:var(--ink,#10151f)}.ds-glass::before{content:'';position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:linear-gradient(150deg,rgba(255,255,255,.95),rgba(255,255,255,.15) 35%,rgba(255,255,255,0) 60%,rgba(255,255,255,.55));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}.ds-ask{display:flex;align-items:center;gap:10px;height:54px;width:340px;border-radius:999px;padding:6px 6px 6px 20px;transition:box-shadow 220ms ease-out}.ds-ask:focus-within{box-shadow:inset 0 0 0 .5px rgba(16,21,31,.08),0 0 0 3px color-mix(in oklab,#0a6cff 28%,transparent),0 12px 32px -12px rgba(20,28,48,.16)}.ds-ask input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:#10151f;font:500 16px/1.2 system-ui,-apple-system,sans-serif;letter-spacing:-.01em;padding:10px 0}.ds-ask input::placeholder{color:rgba(16,21,31,.66);font-weight:400}.ds-send{flex:none;width:40px;height:40px;border:0;border-radius:50%;background:#0a6cff;color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 4px 12px -4px color-mix(in oklab,#0a6cff 70%,transparent);transition:transform 520ms linear(0, 0.034 1.8%, 0.25 6.6%, 0.567 13.4%, 0.818 21.2%, 0.95 29.1%, 1.008 37.5%, 1.026 45.4%, 1.02 55%, 1.006 68.5%, 1),background-color 200ms ease-out,color 200ms ease-out}.ds-send:active{transform:scale(.9)}.ds-send:focus-visible{outline:2px solid #0a6cff;outline-offset:3px}"
+    },
+    {
+      "name": "Locate Button",
+      "kind": "button",
+      "refersTo": "locate-button",
+      "description": "54px glass circle beside the ask capsule; blue when your location is shown.",
+      "html": "<button class=\"ds-glass ds-locate\" aria-label=\"Show my location\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"7\"/><circle cx=\"12\" cy=\"12\" r=\"2.5\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M12 2v3M12 19v3M2 12h3M19 12h3\"/></svg></button>",
+      "css": ".ds-glass{position:relative;background-color:var(--glass,rgba(255,255,255,.56));background-image:var(--sheen,linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,255,255,0) 55%));-webkit-backdrop-filter:blur(22px) saturate(1.8) brightness(1.04);backdrop-filter:blur(22px) saturate(1.8) brightness(1.04);box-shadow:inset 0 0 0 .5px var(--edge,rgba(16,21,31,.08)),0 12px 32px -12px var(--drop,rgba(20,28,48,.16)),0 2px 8px -3px var(--drop-near,rgba(20,28,48,.1));font-family:system-ui,-apple-system,'SF Pro Text','Segoe UI',Roboto,sans-serif;color:var(--ink,#10151f)}.ds-glass::before{content:'';position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:linear-gradient(150deg,rgba(255,255,255,.95),rgba(255,255,255,.15) 35%,rgba(255,255,255,0) 60%,rgba(255,255,255,.55));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}.ds-locate{width:54px;height:54px;border:0;border-radius:50%;display:grid;place-items:center;cursor:pointer;transition:transform 520ms linear(0, 0.034 1.8%, 0.25 6.6%, 0.567 13.4%, 0.818 21.2%, 0.95 29.1%, 1.008 37.5%, 1.026 45.4%, 1.02 55%, 1.006 68.5%, 1),background-color 200ms ease-out,color 200ms ease-out}.ds-locate:hover{color:#0a6cff}.ds-locate:active{transform:scale(1.06)}.ds-locate:focus-visible{outline:2px solid #0a6cff;outline-offset:3px}"
+    },
+    {
+      "name": "Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "42px glass capsule filter; selected state mixes blue into the glass.",
+      "html": "<div style=\"display:flex;gap:8px\"><button class=\"ds-glass ds-chip\">All of Norway</button><button class=\"ds-glass ds-chip ds-on\">Late buses</button></div>",
+      "css": ".ds-glass{position:relative;background-color:var(--glass,rgba(255,255,255,.56));background-image:var(--sheen,linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,255,255,0) 55%));-webkit-backdrop-filter:blur(22px) saturate(1.8) brightness(1.04);backdrop-filter:blur(22px) saturate(1.8) brightness(1.04);box-shadow:inset 0 0 0 .5px var(--edge,rgba(16,21,31,.08)),0 12px 32px -12px var(--drop,rgba(20,28,48,.16)),0 2px 8px -3px var(--drop-near,rgba(20,28,48,.1));font-family:system-ui,-apple-system,'SF Pro Text','Segoe UI',Roboto,sans-serif;color:var(--ink,#10151f)}.ds-glass::before{content:'';position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:linear-gradient(150deg,rgba(255,255,255,.95),rgba(255,255,255,.15) 35%,rgba(255,255,255,0) 60%,rgba(255,255,255,.55));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}.ds-chip{display:inline-flex;align-items:center;height:42px;padding:0 16px;border:0;border-radius:999px;font-size:14px;font-weight:550;cursor:pointer;transition:transform 520ms linear(0, 0.034 1.8%, 0.25 6.6%, 0.567 13.4%, 0.818 21.2%, 0.95 29.1%, 1.008 37.5%, 1.026 45.4%, 1.02 55%, 1.006 68.5%, 1),background-color 200ms ease-out,color 200ms ease-out}.ds-chip.ds-on{background-color:color-mix(in oklab,#0a6cff 16%,rgba(255,255,255,.74));color:#0656d1}.ds-chip:active{transform:scale(1.06)}.ds-chip:focus-visible{outline:2px solid #0a6cff;outline-offset:3px}"
+    },
+    {
+      "name": "Status Capsule",
+      "kind": "nav",
+      "refersTo": "status-capsule",
+      "description": "Brand with a pulsing live dot and network counts in rounded tabular numerals.",
+      "html": "<div class=\"ds-glass ds-status\"><span class=\"ds-brand\"><i class=\"ds-live\"></i>Rekker</span><span class=\"ds-stat\"><i style=\"background:#0a6cff\"></i><b>846</b> moving</span><span class=\"ds-stat\"><i style=\"background:#e0263c\"></i><b>106</b> late</span><span class=\"ds-stat\"><i style=\"background:#0b98ad\"></i><b>42</b> empty</span></div>",
+      "css": ".ds-glass{position:relative;background-color:var(--glass,rgba(255,255,255,.56));background-image:var(--sheen,linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,255,255,0) 55%));-webkit-backdrop-filter:blur(22px) saturate(1.8) brightness(1.04);backdrop-filter:blur(22px) saturate(1.8) brightness(1.04);box-shadow:inset 0 0 0 .5px var(--edge,rgba(16,21,31,.08)),0 12px 32px -12px var(--drop,rgba(20,28,48,.16)),0 2px 8px -3px var(--drop-near,rgba(20,28,48,.1));font-family:system-ui,-apple-system,'SF Pro Text','Segoe UI',Roboto,sans-serif;color:var(--ink,#10151f)}.ds-glass::before{content:'';position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:linear-gradient(150deg,rgba(255,255,255,.95),rgba(255,255,255,.15) 35%,rgba(255,255,255,0) 60%,rgba(255,255,255,.55));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}.ds-status{display:inline-flex;align-items:center;gap:16px;height:42px;padding:0 16px 0 14px;border-radius:999px;font-size:14px;white-space:nowrap}.ds-brand{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:16px;letter-spacing:-.02em}.ds-live{width:8px;height:8px;border-radius:50%;background:#0f9a4c}.ds-stat{display:inline-flex;align-items:baseline;gap:5px;color:rgba(16,21,31,.66)}.ds-stat i{align-self:center;width:8px;height:8px;border-radius:50%}.ds-stat b{color:#10151f;font:650 15px ui-rounded,'SF Pro Rounded',system-ui,sans-serif;font-variant-numeric:tabular-nums}"
+    },
+    {
+      "name": "Verdict Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Signature: the whole glass takes the verdict colour; verdict line, route, line badge, three-column countdown.",
+      "html": "<div class=\"ds-glass ds-card ds-catch\"><button class=\"ds-x\" aria-label=\"Close\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 6l12 12\"/><path d=\"M18 6L6 18\"/></svg></button><div class=\"ds-verdict\">You’ll make it</div><div class=\"ds-route\">Youngstorget → Majorstuen</div><div class=\"ds-line\"><span class=\"ds-badge\">3</span><span class=\"ds-dest\">from Stortinget</span></div><div class=\"ds-count\"><div><b>11:59</b><span>to go</span></div><div><b>7 min</b><span>walk · 4 run</span></div><div><b>4:57</b><span>spare</span></div></div></div>",
+      "css": ".ds-glass{position:relative;background-color:var(--glass,rgba(255,255,255,.56));background-image:var(--sheen,linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,255,255,0) 55%));-webkit-backdrop-filter:blur(22px) saturate(1.8) brightness(1.04);backdrop-filter:blur(22px) saturate(1.8) brightness(1.04);box-shadow:inset 0 0 0 .5px var(--edge,rgba(16,21,31,.08)),0 12px 32px -12px var(--drop,rgba(20,28,48,.16)),0 2px 8px -3px var(--drop-near,rgba(20,28,48,.1));font-family:system-ui,-apple-system,'SF Pro Text','Segoe UI',Roboto,sans-serif;color:var(--ink,#10151f)}.ds-glass::before{content:'';position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:linear-gradient(150deg,rgba(255,255,255,.95),rgba(255,255,255,.15) 35%,rgba(255,255,255,0) 60%,rgba(255,255,255,.55));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}.ds-card{width:360px;border-radius:26px;padding:18px 20px}.ds-catch{background-color:color-mix(in oklab,#0f9a4c 16%,rgba(255,255,255,.74))}.ds-x{position:absolute;top:14px;right:14px;width:30px;height:30px;border:0;border-radius:50%;display:grid;place-items:center;background:rgba(16,21,31,.07);color:rgba(16,21,31,.66);cursor:pointer}.ds-x:hover{background:rgba(16,21,31,.12);color:#10151f}.ds-x:focus-visible{outline:2px solid #0a6cff;outline-offset:3px}.ds-verdict{font:800 46px/1 ui-rounded,'SF Pro Rounded',system-ui,sans-serif;letter-spacing:-.04em;color:#0f9a4c;margin:4px 0 6px;padding-right:40px}.ds-route{color:rgba(16,21,31,.66);font-size:15px;font-weight:500;margin-bottom:14px}.ds-line{display:flex;align-items:center;gap:10px;margin-bottom:10px}.ds-badge{min-width:34px;text-align:center;background:#0a6cff;color:#fff;border-radius:9px;padding:3px 9px;font:700 16px/1.25 ui-rounded,'SF Pro Rounded',system-ui,sans-serif}.ds-dest{font-weight:600;font-size:17px}.ds-count{display:grid;grid-template-columns:repeat(3,1fr)}.ds-count div{padding:2px 12px}.ds-count div:first-child{padding-left:0}.ds-count div+div{border-left:1px solid rgba(16,21,31,.1)}.ds-count b{display:block;font:700 28px/1.1 ui-rounded,'SF Pro Rounded',system-ui,sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.ds-count span{display:block;margin-top:3px;font-size:12.5px;color:rgba(16,21,31,.66)}"
+    },
+    {
+      "name": "Vehicle Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Strong-glass card: line badge, destination, rounded delay headline, muted details.",
+      "html": "<div class=\"ds-glass ds-card2\"><div class=\"ds-line\"><span class=\"ds-badge2\">31</span><span class=\"ds-dest\">→ Tonsenhagen</span></div><div class=\"ds-big\">6 min late</div><div class=\"ds-muted\">from Fornebu</div><div class=\"ds-muted ds-small\">GPS updated 12s ago</div></div>",
+      "css": ".ds-glass{position:relative;background-color:var(--glass,rgba(255,255,255,.56));background-image:var(--sheen,linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,255,255,0) 55%));-webkit-backdrop-filter:blur(22px) saturate(1.8) brightness(1.04);backdrop-filter:blur(22px) saturate(1.8) brightness(1.04);box-shadow:inset 0 0 0 .5px var(--edge,rgba(16,21,31,.08)),0 12px 32px -12px var(--drop,rgba(20,28,48,.16)),0 2px 8px -3px var(--drop-near,rgba(20,28,48,.1));font-family:system-ui,-apple-system,'SF Pro Text','Segoe UI',Roboto,sans-serif;color:var(--ink,#10151f)}.ds-glass::before{content:'';position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:linear-gradient(150deg,rgba(255,255,255,.95),rgba(255,255,255,.15) 35%,rgba(255,255,255,0) 60%,rgba(255,255,255,.55));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}.ds-card2{width:340px;border-radius:26px;padding:18px 20px;background-color:rgba(255,255,255,.74)}.ds-line{display:flex;align-items:center;gap:10px;margin:2px 0 10px}.ds-badge2{min-width:34px;text-align:center;background:#d85a06;color:#fff;border-radius:9px;padding:3px 9px;font:700 16px/1.25 ui-rounded,'SF Pro Rounded',system-ui,sans-serif}.ds-dest{font-weight:600;font-size:17px;letter-spacing:-.01em}.ds-big{font:700 21px/1.2 ui-rounded,'SF Pro Rounded',system-ui,sans-serif;letter-spacing:-.02em;color:#d85a06;margin-bottom:8px}.ds-muted{color:rgba(16,21,31,.66);font-size:14px;line-height:1.45}.ds-small{font-size:12.5px;margin-top:8px}"
+    },
+    {
+      "name": "Answer Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Strong-glass card holding the assistant's short answer in body text.",
+      "html": "<div class=\"ds-glass ds-answer\">Yes. Line 3 leaves Stortinget soon, and you can walk it with time to spare.</div>",
+      "css": ".ds-glass{position:relative;background-color:var(--glass,rgba(255,255,255,.56));background-image:var(--sheen,linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,255,255,0) 55%));-webkit-backdrop-filter:blur(22px) saturate(1.8) brightness(1.04);backdrop-filter:blur(22px) saturate(1.8) brightness(1.04);box-shadow:inset 0 0 0 .5px var(--edge,rgba(16,21,31,.08)),0 12px 32px -12px var(--drop,rgba(20,28,48,.16)),0 2px 8px -3px var(--drop-near,rgba(20,28,48,.1));font-family:system-ui,-apple-system,'SF Pro Text','Segoe UI',Roboto,sans-serif;color:var(--ink,#10151f)}.ds-glass::before{content:'';position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:linear-gradient(150deg,rgba(255,255,255,.95),rgba(255,255,255,.15) 35%,rgba(255,255,255,0) 60%,rgba(255,255,255,.55));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}.ds-answer{width:340px;border-radius:26px;padding:18px 20px;background-color:rgba(255,255,255,.74);font-size:16px;line-height:1.45;letter-spacing:-.005em}"
+    },
+    {
+      "name": "Legend",
+      "kind": "custom",
+      "refersTo": "legend",
+      "description": "Wide-layout glass capsule explaining the delay ramp.",
+      "html": "<div class=\"ds-glass ds-legend\"><span><i style=\"background:#13a454\"></i>on time</span><span><i style=\"background:#e6a100\"></i>4+ min late</span><span><i style=\"background:#f2690d\"></i>10+</span><span><i style=\"background:#e0263c\"></i>20+</span></div>",
+      "css": ".ds-glass{position:relative;background-color:var(--glass,rgba(255,255,255,.56));background-image:var(--sheen,linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,255,255,0) 55%));-webkit-backdrop-filter:blur(22px) saturate(1.8) brightness(1.04);backdrop-filter:blur(22px) saturate(1.8) brightness(1.04);box-shadow:inset 0 0 0 .5px var(--edge,rgba(16,21,31,.08)),0 12px 32px -12px var(--drop,rgba(20,28,48,.16)),0 2px 8px -3px var(--drop-near,rgba(20,28,48,.1));font-family:system-ui,-apple-system,'SF Pro Text','Segoe UI',Roboto,sans-serif;color:var(--ink,#10151f)}.ds-glass::before{content:'';position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:linear-gradient(150deg,rgba(255,255,255,.95),rgba(255,255,255,.15) 35%,rgba(255,255,255,0) 60%,rgba(255,255,255,.55));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}.ds-legend{display:inline-flex;align-items:center;gap:14px;height:34px;padding:0 14px;border-radius:999px;font-size:12.5px;color:rgba(16,21,31,.66)}.ds-legend span{display:inline-flex;align-items:center;gap:6px}.ds-legend i{width:8px;height:8px;border-radius:50%}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Glass on the Street Map",
+    "overview": "Rekker is a native-feeling phone tool laid over a live, full-bleed map of Norway. Nothing sits in a frame: every control is a floating object of frosted, saturated glass that lets the map show through, so the country stays visible behind every question. The system follows the device's appearance like the map does, a pale day basemap with white glass by day and a dark basemap with smoked glass by night, and both themes are first-class.\n\nDensity is low and the hierarchy is steep. One screen, one question, one verdict: the verdict card is the loudest thing that can appear, its whole glass tinted by the answer so it reads in peripheral vision before any word is read. Everything else (status, chips, legend) is quiet capsule furniture at the edges. Colour is never decoration; each hue has a job and only that job. Motion behaves like the platform: presses swell and settle on a soft spring, answers rise out of the ask bar.\n\nThe look deliberately rejects the dark navy dashboard with neon accents that Rekker used to wear.",
+    "keyCharacteristics": [
+      "Floating Liquid Glass objects over a full-bleed map; no panels docked to edges, no chrome bars.",
+      "Light and dark follow the system, both for the glass and for the basemap.",
+      "Capsules and circles for controls, 24-26px rounded rectangles for cards; concentric radii.",
+      "System SF stack for text, SF Rounded with tabular figures for every number and time.",
+      "Colour does jobs only: verdict green / amber / red, a five-step delay ramp, one blue for route and user, teal for seats.",
+      "Mobile first: a bottom dock (locate + ask) with cards rising above it; a wide layout for laptops and projectors."
+    ],
+    "rules": [
+      {
+        "name": "The Colour Has a Job Rule",
+        "body": "Every saturated hue maps to one meaning (verdict, delay step, seats, you/route). No hue appears as decoration, and no meaning borrows another's hue.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Blue Rule",
+        "body": "Blue means \"you, your route, your action\". It never encodes delay or occupancy.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Themes Rule",
+        "body": "Every colour token has a light and a dark value, switched by the system appearance; the map palette (route, labels, halos, delay ramp) switches with it.",
+        "section": "colors"
+      },
+      {
+        "name": "The Rounded Numbers Rule",
+        "body": "Every time, count and line number is set in the rounded face with tabular figures, so a ticking countdown never jitters.",
+        "section": "typography"
+      },
+      {
+        "name": "The 16px Floor in Inputs Rule",
+        "body": "Text inputs on phones are never below 16px.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Material Rule",
+        "body": "Every floating control is the same glass. New surfaces reuse the recipe; they do not invent a second card style.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Tinted Glass Rule",
+        "body": "State colour goes into the glass itself (mixed 16% into strong glass), never as a coloured stripe or border. The verdict card and the active chip both work this way.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** build every floating surface from the one glass recipe (glass fill, 22px blur with saturation, sheen, top-left rim, 0.5px edge, Glass lift shadow).",
+      "**Do** give every colour token a light and a dark value and switch with the system appearance, map included.",
+      "**Do** put state colour into the glass (16% mix into strong glass) rather than adding borders or stripes.",
+      "**Do** set every number and time in the rounded face with tabular figures.",
+      "**Do** keep touch targets at 44px or more and inputs at 16px or more on phones.",
+      "**Do** animate presses with the spring (scale 1.06 for glass controls, 0.9 for small round actions) and let cards rise from the bar; honour reduced motion, reduced transparency and increased contrast."
+    ],
+    "donts": [
+      "**Don't** return to the dark navy panel with neon accents; Rekker is glass over a map, not a dashboard.",
+      "**Don't** use blue for anything but the user, their route and their actions, or green for anything but on time / make it.",
+      "**Don't** dock opaque panels or bars to the screen edges; controls float with gutters and the map shows through.",
+      "**Don't** add a second card style, coloured borders or hard shadows.",
+      "**Don't** set the verdict size anywhere except the verdict line."
+    ]
+  }
+}

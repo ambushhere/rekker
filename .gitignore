@@ -1,0 +1,12 @@
+.DS_Store
+node_modules
+dist
+.env
+.env.*
+*.local
+# Impeccable working material (screenshots, mocks); the design record itself is committed
+.impeccable/before/
+.impeccable/review/
+.impeccable/mocks/
+.impeccable/config.local.json
+.claude/settings.local.json
