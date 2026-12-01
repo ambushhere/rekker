@@ -4,6 +4,15 @@ Every public-transport vehicle in Norway on one map, and you can talk to it.
 
 **Live map:** https://ambushhere.github.io/rekker/
 
+![Rekker on a laptop: "I'm at Oslo S, I need to go to Majorstuen asap" — verdict card, walking + tram route, Claude's answer](../docs/screenshots/desktop-dark.webp)
+
+<p align="center">
+  <img src="../docs/screenshots/mobile-light.jpg" width="250" alt="Phone, light theme: verdict card You'll make it, countdown and Claude's answer">
+  <img src="../docs/screenshots/mobile-dark.jpg" width="250" alt="Phone, dark theme: the same verdict at night">
+  <img src="../docs/screenshots/mobile-norway.jpg" width="250" alt="Phone: every live vehicle in Norway, coloured by delay">
+</p>
+<p align="center"><sub>Phone: the verdict by day, the same verdict at night (the theme follows the system), and all of Norway live.</sub></p>
+
 The hosted site is static (GitHub Pages): the live map, the status and "show my location" work there.
 The Claude command bar needs the small API server that holds the Anthropic key, so it only answers
 when you run Rekker locally (below). The key never ships to the browser.
